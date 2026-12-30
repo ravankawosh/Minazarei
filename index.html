@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیر شناخت سبک تو | پرسش‌نامه ۶۰ سؤالی</title>
+<style>
+:root{--ink:#202735;--muted:#687386;--bg:#f4f5f7;--card:#fff;--accent:#5865a8;--accent2:#e9ebf8;--line:#e5e8ef;--good:#26745c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-width:850px;margin:30px auto;padding:0 16px}.hero{background:linear-gradient(135deg,#252d4c,#5865a8);color:#fff;padding:30px;border-radius:22px;margin-bottom:18px}.hero h1{font-size:27px;margin:0 0 8px}.hero p{margin:0;color:#e8eafd}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 6px 24px #17213a0a}
+.note{color:var(--muted);font-size:13px}.progressrow{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.bar{height:8px;background:#eceef4;border-radius:9px;overflow:hidden;margin:9px 0 20px}.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.qtitle{font-weight:700;margin:0 0 13px}.num{color:var(--accent);margin-left:7px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.opt{position:relative}.opt input{position:absolute;opacity:0}.opt label{display:flex;min-height:45px;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:11px;padding:5px;font-size:13px;cursor:pointer;color:var(--muted);background:#fff}.opt input:checked+label{background:var(--accent2);border-color:var(--accent);color:#303b78;font-weight:bold}.scalehint{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+button{border:0;background:var(--accent);color:white;padding:13px 22px;border-radius:12px;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.secondary{background:#eceef4;color:var(--ink)}.hidden{display:none}.result h2{margin-top:0}.type{font-size:42px;font-weight:800;color:var(--accent);letter-spacing:3px;direction:ltr;text-align:center}.axes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.axis{background:#f7f8fb;padding:14px;border-radius:12px}.axis strong{display:block}.meter{height:9px;background:#e4e7ef;border-radius:9px;overflow:hidden;margin:9px 0}.meter span{display:block;height:100%;background:var(--accent)}.pill{display:inline-block;background:#eef0fa;color:#414d91;border-radius:30px;padding:3px 10px;font-size:12px}.result p{margin:8px 0}.foot{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.hero{padding:23px}.hero h1{font-size:23px}.panel{padding:16px}.axes{grid-template-columns:1fr}.opt label{font-size:11px;min-height:43px;padding:3px}.q{padding:15px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>مسیر شناخت سبک تو</h1>
+<p>پرسش‌نامهٔ ۶۰ سؤالی برای آشنایی با ترجیحات شخصیتی بر پایهٔ چهار بُعد MBTI</p>
+</header>
+<section class="panel" id="intro">
+<strong>راهنمای پاسخ‌گویی</strong>
+<p>برای هر عبارت، میزان موافقت خود را بر اساس حالت معمولتان انتخاب کنید؛ نه صرفاً حال‌وهوای امروزتان. پاسخ درست یا غلطی وجود ندارد.</p>
+<div class="scalehint"><span>۱ = کاملاً مخالفم</span><span>۵ = کاملاً موافقم</span></div>
+<p class="note">همهٔ ۶۰ سؤال را پاسخ دهید. در پایان، تیپ چهارحرفی و میزان گرایش شما در هر بُعد نمایش داده می‌شود.</p>
+</section>
+<section class="panel" id="quiz">
+<div class="progressrow"><span id="progressText">۰ از ۶۰ پاسخ داده شده</span><span id="progressPct">۰٪</span></div>
+<div class="bar"><span id="progressBar"></span></div>
+<div id="questions"></div>
+<div class="actions"><button id="submit" disabled>نمایش نتیجه</button><span class="note" id="remaining">برای دیدن نتیجه، به همهٔ سؤال‌ها پاسخ دهید.</span></div>
+</section>
+<section class="panel result hidden" id="result" aria-live="polite">
+<h2>نتیجهٔ مسیر شناخت تو</h2>
+<div class="type" id="type"></div>
+<p id="summary"></p>
+<div class="axes" id="axes"></div>
+<div class="panel" style="background:#f8f9fc;box-shadow:none">
+<strong>یک نکته دربارهٔ ۱۲ سؤال پایانیِ مربوط به ثبات هیجانی</strong>
+<p class="note">این سؤال‌ها در محاسبهٔ چهار حرف MBTI وارد نمی‌شوند؛ چون ثبات هیجانی/حساسیت به فشار، یکی از چهار بُعد اصلی MBTI نیست. پاسخ‌های آن‌ها فقط به‌صورت یک بازخورد توصیفی جداگانه گزارش می‌شود.</p>
+<p id="extra"></p>
+</div>
+<p class="foot">این ابزار بر اساس عبارت‌های فایل ارسالی و با مقیاس لیکرت ۵ درجه‌ای تنظیم شده است. نتیجه، برآوردی آموزشی و خودشناسانه از ترجیحات پاسخ‌دهنده است؛ آزمون رسمی MBTI یا ابزار روان‌سنجیِ اعتبارسنجی‌شده محسوب نمی‌شود.</p>
+<div class="actions"><button class="secondary" onclick="window.print()">چاپ نتیجه</button><button onclick="location.reload()">شروع دوباره</button></div>
+</section>
+</div>
+<script>
+const questions = [
+"شما مرتب دوستان جدیدی پیدا می‌کنید.",
+"ایده‌های پیچیده و نو بیشتر از ایده‌های ساده و آسان شما را هیجان‌زده می‌کنند.",
+"معمولاً بیشتر توسط آنچه که از نظر عاطفی برایتان قابل درک است متقاعد می‌شوید تا استدلال‌های مبتنی بر حقیقت.",
+"فضاهای زندگی و کاری شما تمیز و مرتب هستند.",
+"شما اغلب آرام هستید حتی تحت فشار خیلی زیاد.",
+"به نظر شما فکر شبکه‌سازی یا تبلیغ کردن خودتان برای غریبه‌ها بسیار ترسناک است.",
+"شما وظایف را به‌طور مؤثر اولویت‌بندی و برنامه‌ریزی می‌کنید و اغلب آن‌ها را قبل از موعد مقرر به پایان می‌رسانید.",
+"داستان‌ها و عواطف مردم از ارقام و داده‌ها برایتان مهم‌تر هستند.",
+"شما دوست دارید از ابزارهای سازمان‌دهی مثل برنامه‌های زمانی و فهرست‌ها استفاده کنید.",
+"حتی یک اشتباه کوچک می‌تواند باعث شود به توانایی‌های کلی و دانش خود شک کنید.",
+"رفتن به سوی شخصی که به نظرتان جالب است و باز کردن سر صحبت با او برایتان راحت است.",
+"شما خیلی تمایلی به بحث‌های مربوط به برداشت‌های گوناگون از آثار خلاقانه ندارید.",
+"در هنگام تعیین اقدامات، حقایق را به احساسات افراد ترجیح می‌دهید.",
+"اغلب بدون این‌که کلاً برنامه‌ای داشته باشید با جریان روز پیش می‌روید.",
+"شما به‌ندرت در این باره نگران می‌شوید که آیا تأثیر ذهنی خوبی روی افرادی که با آن‌ها ملاقات می‌کنید می‌گذارید یا خیر.",
+"شما از شرکت در فعالیت‌های تیمی لذت می‌برید.",
+"شما از تجربه کردن رویکردهای جدید و امتحان‌نشده لذت می‌برید.",
+"شما حساس بودن را به کاملاً صادق بودن ترجیح می‌دهید.",
+"شما فعالانه در جست‌وجوی تجربه‌ها و حوزه‌های دانش جدید برای کاوش هستید.",
+"شما مستعد نگرانی از این هستید که اوضاع بدتر خواهد شد.",
+"شما از سرگرمی‌ها یا فعالیت‌های انفرادی بیشتر از موارد گروهی لذت می‌برید.",
+"نمی‌توانید تصور کنید که برای کسب درآمد زندگی داستان‌های تخیلی بنویسید.",
+"در تصمیم‌گیری، کارایی را ترجیح می‌دهید حتی اگر به معنی نادیده گرفتن برخی جنبه‌های عاطفی باشد.",
+"شما ترجیح می‌دهید قبل از این‌که به خودتان اجازه استراحت بدهید اول کارهای خود را انجام دهید.",
+"در اختلاف‌ها، اثبات حرف خودتان اولویت بیشتری از محافظت از احساسات دیگران دارد.",
+"در گردهم‌آیی‌های اجتماعی، معمولاً اول صبر می‌کنید دیگران خودشان را معرفی کنند.",
+"خلق‌وخوی شما می‌تواند به‌سرعت تغییر کند.",
+"دلایل عاطفی به‌آسانی نظرتان را عوض نمی‌کنند.",
+"شما اغلب کارها را در آخرین لحظه ممکن انجام می‌دهید.",
+"شما از بحث در مورد مسائل غامض اخلاقی لذت می‌برید.",
+"شما معمولاً ترجیح می‌دهید کنار دیگران باشید تا تنها.",
+"وقتی بحث به‌شدت تئوریک می‌شود خسته می‌شوید یا علاقه خود را از دست می‌دهید.",
+"در هنگام تضاد حقایق و احساسات، معمولاً حرف دل خود را گوش می‌کنید.",
+"حفظ ثبات در دنبال کردن یک برنامه کاری یا مطالعاتی برای شما چالش‌برانگیز است.",
+"شما به‌ندرت انتخاب‌های خود را زیر سؤال می‌برید.",
+"دوستانتان شما را سرزنده و برون‌گرا توصیف می‌کنند.",
+"شما به شکل‌های مختلف بیان خلاقانه مثل نوشتن جذب می‌شوید.",
+"شما معمولاً انتخاب‌های خود را بر مبنای حقایق عینی استوار می‌کنید تا تأثیرات عاطفی.",
+"شما دوست دارید فهرستی از کارهای هر روز داشته باشید.",
+"شما به‌ندرت حس نامطمئن بودن می‌کنید.",
+"شما از برقراری تماس تلفنی اجتناب می‌کنید.",
+"از کاوش در ایده‌ها و نظرهای ناآشنا لذت می‌برید.",
+"به‌آسانی می‌توانید با افرادی که تازه ملاقات کرده‌اید ارتباط برقرار کنید.",
+"اگر برنامه‌هایتان به‌هم بخورد، اولویت اول شما برگشتن به مسیر در سریع‌ترین زمان ممکن است.",
+"اشتباهاتی که در گذشته‌های دور مرتکب شده‌اید هنوز شما را آزار می‌دهند.",
+"شما خیلی تمایل به بحث در مورد این نظریه‌ها ندارید که جهان در آینده چه شکلی خواهد بود.",
+"احساسات شما بیشتر از این‌که آن‌ها را کنترل کنید، شما را کنترل می‌کنند.",
+"در هنگام تصمیم‌گیری بیشتر بر احساس افرادی که تحت تأثیر قرار می‌گیرند تمرکز می‌کنید تا آنچه منطقی‌تر یا کاراتر است.",
+"سبک کاری فردی شما بیشتر به انفجارهای خودبه‌خودی انرژی نزدیک است تا تلاش‌های سازمان‌دهی‌شده و مداوم.",
+"وقتی کسی ارزش زیادی برای شما قائل است با خود فکر می‌کنید چقدر طول خواهد کشید که از شما ناامید شود.",
+"شما شغلی را دوست دارید که بیشتر اوقات نیاز باشد به‌تنهایی کار کنید.",
+"شما باور دارید که فکر کردن به پرسش‌های فلسفی انتزاعی اتلاف وقت است.",
+"حس می‌کنید بیشتر به سمت فضاهای شلوغ و پرجنب‌وجوش کشیده می‌شوید تا مکان‌های ساکت و صمیمی.",
+"اگر حس می‌کنید گرفتن تصمیمی درست است، اغلب بدون نیاز به اثبات بیشتر آن را عملی می‌کنید.",
+"شما اغلب احساس غرق شدن در امور را دارید.",
+"شما کارها را به‌صورت روشمند و بدون رد شدن از کنار هیچ مرحله‌ای انجام می‌دهید.",
+"شما وظایفی را ترجیح می‌دهید که برای انجامشان باید راه‌حل‌های خلاقانه پیدا کنید تا دنبال کردن مراحل مشخص.",
+"در هنگام انتخاب کردن، بیشتر احتمال دارد به شهود عاطفی اتکا کنید تا استدلال منطقی.",
+"شما در رعایت موعدهای زمانی تعیین‌شده مشکل دارید.",
+"شما مطمئن هستید که همه چیز برای شما خوب پیش خواهد رفت."
+];
+// کلیدها: حرفِ اول = امتیاز موافق؛ حرفِ دوم = امتیاز مخالف. ۱۲ سؤال پایانیِ ثبات هیجانی در تیپ چهارحرفی دخالت ندارند.
+const keys = {
+E:{1:1,6:-1,11:1,16:1,21:-1,26:-1,31:1,36:1,41:-1,43:1,51:-1,53:1},
+N:{2:1,12:-1,17:1,19:1,22:-1,30:1,32:-1,37:1,42:1,46:-1,52:-1,57:1},
+F:{3:1,8:1,13:-1,18:1,23:-1,25:-1,28:-1,33:1,38:-1,48:1,54:1,58:1},
+J:{4:1,7:1,9:1,14:-1,24:1,29:-1,34:-1,39:1,44:1,49:-1,56:1,59:-1}
+};
+const axisInfo=[
+{a:"E",b:"I",name:"جهت‌گیری انرژی",left:"برون‌گرایی (E)",right:"درون‌گرایی (I)",desc:"این بُعد به ترجیح شما برای تعامل و دریافت انرژی از جهان بیرون یا تمرکز و بازیابی انرژی در دنیای درونی اشاره دارد."},
+{a:"N",b:"S",name:"دریافت اطلاعات",left:"شهود (N)",right:"حسی (S)",desc:"این بُعد ترجیح شما را میان توجه به الگوها، امکان‌ها و مفاهیم کلی یا تمرکز بر واقعیت‌های ملموس و جزئیات نشان می‌دهد."},
+{a:"F",b:"T",name:"شیوهٔ تصمیم‌گیری",left:"احساسی (F)",right:"منطقی (T)",desc:"این بُعد به ترجیح شما برای سنجیدن تصمیم‌ها بر پایهٔ ارزش‌ها و اثر انسانی یا بر پایهٔ منطق و معیارهای تحلیلی مربوط است."},
+{a:"J",b:"P",name:"سبک مواجهه با زندگی",left:"ساختارمند (J)",right:"منعطف (P)",desc:"این بُعد ترجیح شما را میان برنامه‌ریزی، نظم و جمع‌بندی یا انعطاف، باز گذاشتن گزینه‌ها و سازگاری با شرایط نشان می‌دهد."}
+];
+const root=document.getElementById("questions");
+questions.forEach((q,i)=>{
+ const n=i+1, el=document.createElement("div");el.className="q";
+ el.innerHTML=`<p class="qtitle"><span class="num">${n}.</span>${q}</p><div class="scale">${[1,2,3,4,5].map(v=>`<span class="opt"><input type="radio" name="q${n}" id="q${n}_${v}" value="${v}"><label for="q${n}_${v}">${v}</label></span>`).join("")}</div><div class="scalehint"><span>کاملاً مخالفم</span><span>کاملاً موافقم</span></div>`;
+ root.appendChild(el);
+});
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function update(){
+ const count=questions.filter((_,i)=>document.querySelector(`input[name=q${i+1}]:checked`)).length;
+ document.getElementById("progressText").textContent=`${fa(count)} از ۶۰ پاسخ داده شده`;
+ document.getElementById("progressPct").textContent=`${fa(Math.round(count/60*100))}٪`;
+ document.getElementById("progressBar").style.width=(count/60*100)+"%";
+ document.getElementById("submit").disabled=count!==60;
+ document.getElementById("remaining").textContent=count===60?"همهٔ پاسخ‌ها ثبت شده‌اند.":` ${fa(60-count)} سؤال باقی مانده است.`;
+}
+root.addEventListener("change",update);
+document.getElementById("submit").addEventListener("click",()=>{
+ const ans={};questions.forEach((_,i)=>ans[i+1]=Number(document.querySelector(`input[name=q${i+1}]:checked`).value));
+ let type="", axisHtml="";
+ axisInfo.forEach(info=>{
+  let score=0;Object.entries(keys[info.a]).forEach(([n,dir])=>score+=(ans[n]-3)*dir);
+  const positive=score>=0, chosen=positive?info.a:info.b, pct=Math.round(Math.abs(score)/24*100);
+  type+=chosen;
+  const side=positive?info.left:info.right;
+  const lean=score===0?"بدون گرایش روشن به یکی از دو قطب":`گرایش ${pct<20?"اندک":pct<50?"ملایم":pct<75?"نسبتاً مشخص":"قوی"} به ${side}`;
+  const leftPct=Math.round((score+24)/48*100);
+  axisHtml+=`<div class="axis"><strong>${info.name}: ${chosen}</strong><div class="meter"><span style="width:${leftPct}%"></span></div><p>${lean}</p><p class="note">${info.desc}</p></div>`;
+ });
+ const names={
+ISTJ:"درون‌گرا، واقع‌گرا، منطقی و ساختارمند",ISFJ:"درون‌گرا، واقع‌گرا، همدل و ساختارمند",INFJ:"درون‌گرا، شهودی، ارزش‌محور و ساختارمند",INTJ:"درون‌گرا، شهودی، تحلیلی و ساختارمند",
+ISTP:"درون‌گرا، واقع‌گرا، منطقی و منعطف",ISFP:"درون‌گرا، واقع‌گرا، ارزش‌محور و منعطف",INFP:"درون‌گرا، شهودی، ارزش‌محور و منعطف",INTP:"درون‌گرا، شهودی، تحلیلی و منعطف",
+ESTP:"برون‌گرا، واقع‌گرا، منطقی و منعطف",ESFP:"برون‌گرا، واقع‌گرا، ارزش‌محور و منعطف",ENFP:"برون‌گرا، شهودی، ارزش‌محور و منعطف",ENTP:"برون‌گرا، شهودی، تحلیلی و منعطف",
+ESTJ:"برون‌گرا، واقع‌گرا، منطقی و ساختارمند",ESFJ:"برون‌گرا، واقع‌گرا، ارزش‌محور و ساختارمند",ENFJ:"برون‌گرا، شهودی، ارزش‌محور و ساختارمند",ENTJ:"برون‌گرا، شهودی، تحلیلی و ساختارمند"};
+ document.getElementById("type").textContent=type;
+ document.getElementById("summary").textContent=names[type]+". این توصیف، خلاصه‌ای از ترجیحات گزارش‌شده در پاسخ‌های شماست و نباید به‌عنوان برچسب ثابت یا تعریف کامل شخصیت تلقی شود.";
+ document.getElementById("axes").innerHTML=axisHtml;
+ const emotional=[5,10,15,20,27,35,40,45,47,50,55,60];
+ const risk=emotional.reduce((s,n)=>s+ans[n],0)/emotional.length;
+ let msg=risk>=3.7?"پاسخ‌ها نشان می‌دهند در این مجموعه عبارت‌ها، آرامش و اطمینان بیشتری را گزارش کرده‌اید.":risk>=2.8?"پاسخ‌ها تصویری میانه و ترکیبی از اطمینان و حساسیت به فشار را نشان می‌دهند.":"پاسخ‌ها نشان می‌دهند ممکن است نگرانی، تردید یا فشار هیجانی را بیشتر تجربه کنید.";
+ document.getElementById("extra").textContent=msg;
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
